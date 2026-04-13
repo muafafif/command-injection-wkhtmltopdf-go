@@ -1,0 +1,15 @@
+{
+  "project": "command-injection-wkhtmltopdf-go",
+  "vulnerability": "command-injection",
+  "entrypoint": "main.go",
+  "required_binaries": [
+    "wkhtmltopdf"
+  ],
+  "preflight_command_example": "command -v wkhtmltopdf",
+  "install_hints": {
+    "macos": "brew install --cask wkhtmltopdf",
+    "debian_ubuntu": "sudo apt-get update && sudo apt-get install -y wkhtmltopdf",
+    "alpine": "apk add wkhtmltopdf"
+  },
+  "notes": "Unlike the binary-deps-go variant, this project has NO preflight binary check. Missing wkhtmltopdf will surface as a shell 'command not found' error at execution time, not a dependency-check-failed message. PoC tooling must handle this case without mocking the binary."
+}
